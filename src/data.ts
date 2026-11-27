@@ -26,10 +26,11 @@ const ROLES: Role[] = [
     company: "Gifthealth",
     link: "https://www.gifthealth.com/",
     logo: GifthealthLogo,
-    name: "Senior Software Engineer",
+    name: "Lead Software Engineer",
     dates: "May 2026 - Present",
+    previousRoles: ["Senior Software Engineer"],
     description: `
-      Expanding access to healthcare and medicine.
+      Leading Gifthealth's Dispense team and the Gifthealth PMS platform development.
     `,
     skills: [
       "Ruby on Rails",
