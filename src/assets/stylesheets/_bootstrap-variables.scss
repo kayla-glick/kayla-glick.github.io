@@ -1,4 +1,3 @@
-@use "sass:color";
 @use "sass:list";
 @use "variables" as *;
 
@@ -45,10 +44,11 @@ $border-color-dark: rgba($lavender, .16);
 //
 // Style anchor elements.
 
-$link-color: $coral-deep;
-$link-color-dark: $primary;
-$link-hover-color: color.adjust($coral-deep, $lightness: -12%);
-$link-hover-color-dark: $peach;
+// One link colour and one hover colour in both themes, matching the hero
+$link-color: $coral;
+$link-color-dark: $coral;
+$link-hover-color: $coral-soft;
+$link-hover-color-dark: $coral-soft;
 
 // Grid Breakpoints
 

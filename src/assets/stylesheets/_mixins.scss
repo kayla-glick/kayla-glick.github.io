@@ -22,3 +22,17 @@
     @content;
   }
 }
+
+// The site-wide text link hover: an underline that fades in under the text.
+// Use it for any inline/text link so every link animates the same way.
+@mixin link-underline {
+  text-decoration: underline transparent;
+  text-decoration-thickness: max(1px, .05em);
+  text-underline-offset: .18em;
+  transition: color v.$animation-duration ease-in-out,
+              text-decoration-color v.$animation-duration ease-in-out;
+
+  &:hover, &:focus-visible {
+    text-decoration-color: currentColor;
+  }
+}

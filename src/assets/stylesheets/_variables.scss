@@ -1,3 +1,5 @@
+@use "sass:color";
+
 $animation-duration: .3s;
 $ease-out-quart: cubic-bezier(.25, 1, .5, 1);
 $site-header-height: 5rem;
@@ -6,6 +8,7 @@ $site-header-height: 5rem;
 $coral: #fe5f55;
 $coral-deep: #c9463d;   // coral with enough contrast on cream
 $peach: #ffb38a;
+$coral-soft: color.mix($coral, $peach, 50%); // link hover: coral warming toward peach
 $lavender: #dfc0ff;
 $plum: #2b1d36;         // body text in light mode
 $cream: #f3f1ea;

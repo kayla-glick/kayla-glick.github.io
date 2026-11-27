@@ -52,17 +52,13 @@ h1, h2, h3, .h1, .h2, .h3, .display-1, .display-2, .display-3, .display-4, .disp
   }
 }
 
-// Card titles and in-card links get a soft underline on hover instead of a box
+// Every text link uses the same hover: an underline that fades in.
+// (Buttons, nav links, icons and the big contact email have their own styles.)
 :is(h1, h2, h3) a,
-.item-links a {
-  text-decoration: underline transparent;
-  text-decoration-thickness: max(1px, .05em);
-  text-underline-offset: .18em;
-  transition: color $animation-duration ease-in-out, text-decoration-color $animation-duration ease-in-out;
-
-  &:hover {
-    text-decoration-color: currentColor;
-  }
+.item-links a,
+.greeting-roles a,
+p a {
+  @include link-underline;
 }
 
 // Hovering anywhere on an experience row or project card underlines its title
