@@ -1,14 +1,14 @@
-// Required
-@import "assets/stylesheets/variables";
-@import "assets/stylesheets/bootstrap";
-@import "assets/stylesheets/functions";
-@import "assets/stylesheets/global";
+// Order matters: Bootstrap first, then our global styles, then components.
+@use "assets/stylesheets/bootstrap";
+@use "assets/stylesheets/global";
 
-@import "assets/stylesheets/components/Cover";
-@import "assets/stylesheets/components/Header";
-@import "assets/stylesheets/components/Section";
-@import "assets/stylesheets/components/GreetingSection";
-@import "assets/stylesheets/components/ExperienceSection";
-@import "assets/stylesheets/components/PortfolioSection";
-@import "assets/stylesheets/components/ContactSection";
-@import "assets/stylesheets/components/ThemeToggle";
+@use "assets/stylesheets/components/Shared";
+@use "assets/stylesheets/components/Cover";
+@use "assets/stylesheets/components/Header";
+@use "assets/stylesheets/components/Section";
+@use "assets/stylesheets/components/GreetingSection";
+@use "assets/stylesheets/components/AboutSection";
+@use "assets/stylesheets/components/ExperienceSection";
+@use "assets/stylesheets/components/PortfolioSection";
+@use "assets/stylesheets/components/ContactSection";
+@use "assets/stylesheets/components/ThemeToggle";

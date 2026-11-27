@@ -1,91 +1,189 @@
+@use "sass:list";
+@use "sass:map";
+@use "../variables" as *;
+@use "../mixins" as *;
+
 #portfolio {
+  .portfolio-list {
+    display: flex;
+    flex-direction: column;
+    gap: map.get($space, 5) * 1.75;
+  }
+
   .portfolio-item {
     position: relative;
     display: flex;
     flex-wrap: wrap;
 
-    &:not(:last-child) {
-      padding-bottom: map-get($spacers, 4);
-    }
-
     &:nth-child(2n) {
       .portfolio-item-details {
         left: 0;
+        right: auto;
       }
-      
-      .carousel {
+
+      .portfolio-item-media {
         margin-left: auto;
       }
+    }
+  }
+
+  // Card rests over the screenshot on a warm glow
+  .portfolio-item-details {
+    position: absolute;
+    top: 8%;
+    right: 0;
+    z-index: 2;
+    width: 50%;
+    padding: map.get($space, 4) map.get($space, 4) * 1.15;
+    border-radius: $radius-lg;
+    background: light-dark(#fffaf4, list.nth($dusk-stops-dark, 2));
+    border: 1px solid light-dark(rgba($plum, .06), rgba($lavender, .1));
+    box-shadow: $glow;
+    transition: transform $animation-duration * 2 $ease-out-quart,
+                box-shadow $animation-duration * 2 $ease-out-quart;
+
+    &.is-linked {
+      cursor: pointer;
+    }
+
+    &.active {
+      transform: translateY(-4px);
+      box-shadow: $glow-strong;
+    }
+
+    p:last-of-type {
+      margin-bottom: map.get($space, 3);
+    }
+  }
+
+  .portfolio-item-dates {
+    margin-bottom: 0;
+    font-size: 1.0625rem;
+    color: var(--bs-secondary-color);
+  }
+
+  .portfolio-item-title {
+    margin-bottom: map.get($space, 3);
+    font-size: clamp(2rem, 3vw, 2.5rem);
+  }
+
+  // Metrics: one quiet inline line, e.g. "600k+ peak active users"
+  .portfolio-item-metrics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 map.get($space, 4);
+    margin: 0 0 map.get($space, 3);
+  }
+
+  .portfolio-item-metric {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: baseline;
+    gap: .35em;
+
+    dt {
+      font-weight: 400;
+      font-style: italic;
+      text-transform: lowercase;
+      color: var(--bs-secondary-color);
+    }
+
+    dd {
+      margin: 0;
+      font-size: 1.25rem;
+      color: var(--bs-heading-color);
+    }
+  }
+
+  .portfolio-item-media {
+    position: relative;
+    width: 85%;
+  }
+
+  .portfolio-item-carousel {
+    overflow: hidden;
+    border-radius: $radius-lg;
+    background: $night;
+    box-shadow: 0 1.5rem 3rem -1.5rem rgba(#2a0f3a, .45);
+
+    img {
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    // Soft pill indicators
+    .carousel-indicators {
+      justify-content: flex-start;
+      margin: 0;
+      padding: map.get($space, 3);
+      gap: .375rem;
+
+      [data-bs-target] {
+        width: .5rem;
+        height: .5rem;
+        margin: 0;
+        border: 0;
+        border-radius: 50rem;
+        background: $cream;
+        opacity: .55;
+        box-shadow: 0 0 0 1px rgba(#000, .15);
+        transition: opacity $animation-duration, width $animation-duration * 2 $ease-out-quart, background-color $animation-duration;
+      }
+
+      .active {
+        width: 1.75rem;
+        background: $coral;
+        opacity: 1;
+      }
+    }
+  }
+
+  .portfolio-item-counter {
+    margin: map.get($space, 2) 0 0 map.get($space, 1);
+    font-size: 1.0625rem;
+    color: var(--bs-body-color);
+
+    span {
+      color: var(--bs-secondary-color);
+    }
+  }
+}
+
+@include down(lg) {
+  #portfolio {
+    .portfolio-item-details {
+      width: 70%;
+    }
+  }
+}
+
+@include down(md) {
+  #portfolio {
+    .portfolio-item {
+      flex-direction: column-reverse;
     }
 
     .portfolio-item-details {
-      position: absolute;
-      top: 5%;
-      right: 0;
-      width: 50%;
-      padding: map-get($spacers, 4);
-      border-radius: 4px;
-      box-shadow: 0 0.5rem 1.5rem light-dark(rgba(0, 0, 0, 0.12), rgba(255, 255, 255, 0.12));
-      background: light-dark(mix($section-bg-alt-light, #0000, 95%), mix($section-bg-alt-dark, #0000, 95%));
-      backdrop-filter: blur(4px);
-      transition: background-color $animation-duration ease-in-out;
-
-      &.active {
-        background: light-dark(mix($section-bg-alt-light, #000A, 90%), mix($section-bg-alt-dark, #fffA, 90%));
-      }
-    }
-    
-    .portfolio-item-title {
-      display: flex;
-      align-items: flex-end;
-
-      small {
-        margin-left: auto;
-        margin-bottom: map-get($spacers, 1);
-        font-size: $font-size-base;
-        color: var(--bs-secondary-color);
-      }
+      position: relative;
+      top: auto;
+      right: auto;
+      width: auto;
+      margin: -2.5rem map.get($space, 2) 0;
     }
 
-    .carousel {
-      width: 85%;
-      border-radius: 4px;
-      z-index: -1;
-      box-shadow: 0 0.5rem 1.5rem light-dark(rgba(0, 0, 0, 0.12), rgba(255, 255, 255, 0.12));
+    .portfolio-item-media {
+      width: 100%;
     }
-  }
-}
 
-@include media-breakpoint-down(lg) {
-  #portfolio {
-    .portfolio-item {
-      .portfolio-item-details {
-        width: 75%;
-      }
+    .portfolio-item-counter {
+      display: none;
     }
-  }
-}
 
-@include media-breakpoint-down(md) {
-  #portfolio {
-    .portfolio-item {
-      .portfolio-item-details {
-        position: relative;
-        width: 100%;
-      }
-
-      .portfolio-item-title {
-        flex-direction: column;
-        align-items: flex-start;
-
-        small {
-          margin-left: 0;
-        }
-      }
-
-      .carousel {
-        width: 100%;
-      }
+    // The card overlaps the bottom of the image, so indicators move to the top
+    .portfolio-item-carousel .carousel-indicators {
+      top: 0;
+      bottom: auto;
     }
   }
 }

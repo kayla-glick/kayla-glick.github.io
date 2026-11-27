@@ -1,0 +1,24 @@
+@use "sass:map";
+@use "variables" as v;
+
+// Breakpoint helpers with the same semantics as Bootstrap's
+// media-breakpoint-up / media-breakpoint-down.
+
+@mixin up($name) {
+  $min: map.get(v.$breakpoints, $name);
+
+  @if $min == 0 {
+    @content;
+  } @else {
+    @media (min-width: $min) {
+      @content;
+    }
+  }
+}
+
+@mixin down($name) {
+  // Bootstrap subtracts .02 so `down(md)` and `up(md)` never overlap
+  @media (max-width: map.get(v.$breakpoints, $name) - .02) {
+    @content;
+  }
+}

@@ -1,0 +1,62 @@
+@use "sass:map";
+@use "../variables" as *;
+
+// Small pieces shared across sections
+
+.social-links {
+  display: flex;
+  align-items: center;
+  gap: map.get($space, 2);
+
+  a {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    color: var(--bs-link-color);
+    transition: transform $animation-duration $ease-out-quart,
+                color $animation-duration ease-in-out,
+                background-color $animation-duration ease-in-out;
+
+    svg {
+      width: 1.4rem;
+      height: 1.4rem;
+    }
+
+    &:hover, &:focus-visible {
+      color: var(--bs-link-hover-color);
+      background: rgba($coral, .12);
+      transform: translateY(-2px);
+    }
+  }
+}
+
+.on-cover .social-links a {
+  color: $coral;
+
+  &:hover, &:focus-visible {
+    color: $peach;
+    background: rgba($cream, .1);
+  }
+}
+
+.item-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: map.get($space, 2) map.get($space, 4);
+  margin-bottom: map.get($space, 3);
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    font-weight: 600;
+  }
+}
+
+.item-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .375rem;
+}

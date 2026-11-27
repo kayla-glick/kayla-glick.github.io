@@ -1,25 +1,114 @@
+@use "sass:list";
+@use "sass:map";
+@use "../variables" as *;
+
 #site-header {
   height: $site-header-height;
-  transition: background-color $animation-duration ease-in-out;
-  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  padding: 0 $gutter;
+  transition: background-color $animation-duration ease-in-out,
+              border-color $animation-duration ease-in-out;
+  border-bottom: 1px solid transparent;
+
+  .navbar {
+    width: 100%;
+    padding: 0;
+  }
 
   .navbar-nav {
     margin-left: auto;
+    align-items: center;
   }
 
-  #resume {
-    margin-left: map-get($spacers, 3);
+  .resume-button {
+    margin-left: map.get($space, 3);
+    padding: .45rem 1.15rem;
+    font-size: .875rem;
+  }
+
+  .scroll-progress {
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(to right, $peach, $coral);
+    transform-origin: left center;
+    transform: scaleX(var(--scroll-progress));
   }
 }
 
+// Once scrolled, the header takes on the page's own colours
 html:not([data-scroll='0']) {
   #site-header {
-    background: rgba($dark, .75);
+    background: light-dark(rgba(list.nth($dusk-stops-light, 1), .94), rgba(list.nth($dusk-stops-dark, 1), .92));
+    border-bottom-color: light-dark(rgba($plum, .08), rgba($lavender, .1));
+
+    .navbar {
+      --bs-navbar-color: #{light-dark($plum, $mist)};
+      --bs-navbar-hover-color: #{light-dark($coral-deep, $coral)};
+      --bs-navbar-active-color: #{light-dark($coral-deep, $coral)};
+    }
   }
+
+  // The mobile menu toggle sits outside the header but over the same bar
+  &[data-bs-theme="light"] .navbar-toggler .toggler-bar::before {
+    background: $coral-deep;
+  }
+}
+
+// Hex logo draws itself on load
+.site-logo {
+  color: $coral;
+
+  path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: logo-draw 1.4s $ease-out-quart forwards;
+  }
+
+  path:nth-child(2) { animation-delay: .5s; }
+  path:nth-child(3) { animation-delay: .7s; }
+  path:nth-child(4) { animation-delay: .8s; }
+
+  // Filled chevrons pop in once their outline is drawn
+  path:nth-child(n + 3) {
+    fill-opacity: 0;
+    animation-name: logo-draw, logo-fill;
+    animation-duration: .6s, .3s;
+  }
+}
+
+@keyframes logo-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes logo-fill {
+  from { fill-opacity: 0; }
+  to { fill-opacity: 1; }
 }
 
 .offcanvas {
-  #resume {
-    margin-top: map-get($spacers, 2);
+  --bs-offcanvas-bg: #{list.nth($dusk-stops-dark, 1)};
+  --bs-offcanvas-color: #{$mist};
+  border-left: 0 !important;
+  border-radius: $radius-lg 0 0 $radius-lg;
+  box-shadow: -1rem 0 3rem rgba(#000, .35);
+
+  .offcanvas-label {
+    color: rgba($cream, .5);
+    margin-bottom: map.get($space, 3);
+  }
+
+  .navbar-nav .nav-link {
+    font-family: $font-stack-display;
+    font-size: 2.25rem;
+    font-weight: 400;
+    letter-spacing: -0.015em;
+  }
+
+  .resume-button {
+    margin-top: map.get($space, 4);
   }
 }

@@ -5,15 +5,27 @@ import SocialLinks from '../SocialLinks';
 
 function GreetingSection() {
   return (
-    <Section id="greeting">
-      <h1 className="section-title mb-0">Kayla Glick</h1>
-      <h2 className="display-6 text-white mb-0">Senior Software Engineer @ <a href="https://www.gifthealth.com/" target="_blank" rel="noreferrer">Gifthealth</a></h2>
-      <h2 className="display-6 text-white mb-0">Developer & Maintainer @ <a href="https://wowsims.github.io" target="_blank" rel="noreferrer">WoWSims</a></h2>
-      <p className="h5 text-white fw-light mb-4">Pixel-perfect websites for your picture-perfect business</p>
-      <div className="d-flex align-items-center">
-        <Button href="mailto:kaylaglick12@gmail.com" variant="outline-primary" size="lg" className="me-4">Get In Touch</Button>
+    <Section id="greeting" className="on-cover">
+      <p className="greeting-eyebrow serif-note">Hello from Raleigh, North Carolina</p>
+      <h1 className="greeting-name">
+        <span>Kayla</span>
+        <span><em>Glick</em></span>
+      </h1>
+      <ul className="greeting-roles list-unstyled">
+        <li>Lead Software Engineer at <a href="https://www.gifthealth.com/" target="_blank" rel="noreferrer">Gifthealth</a></li>
+        <li>Maintainer of <a href="https://wowsims.com" target="_blank" rel="noreferrer">WoWSims</a></li>
+      </ul>
+      <p className="greeting-tagline">
+        Pixel-perfect websites for your picture-perfect business
+      </p>
+      <div className="greeting-actions">
+        <Button href="mailto:kaylaglick12@gmail.com" variant="primary" size="lg">Get in touch</Button>
         <SocialLinks />
       </div>
+      <a href="#about" className="greeting-scroll" aria-label="Scroll to About">
+        <span className="serif-note">scroll</span>
+        <span className="greeting-scroll-line" aria-hidden="true" />
+      </a>
     </Section>
   )
 }

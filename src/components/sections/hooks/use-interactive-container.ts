@@ -1,44 +1,32 @@
 import { createRef, useEffect, useState } from "react";
 
+// Makes a whole card behave like its main link: clicking anywhere opens the
+// link, and hovering adds an `active` class for styling. Hover deliberately
+// does not move keyboard focus, so the focus ring only appears for keyboard
+// users.
 function useInteractiveContainer() {
   const [isHover, setIsHover] = useState(false);
   const containerRef = createRef<HTMLDivElement>();
   const linkRef = createRef<HTMLAnchorElement>();
 
   function handleClick(event: any) {
-    if (event.target.tagName === 'A') return;
+    if (event.target.closest('a')) return;
     linkRef.current!.click();
   }
 
   function handleHover(event: any, newIsHover: boolean) {
-    event.preventDefault();
-
-    // Handle hovering over other links inside the item
-    if (event.target.tagName === 'A' && event.target !== linkRef.current) {
+    // Hovering a secondary link inside the card highlights that link instead
+    const hoveredLink = event.target.closest('a');
+    if (newIsHover && hoveredLink && hoveredLink !== linkRef.current) {
       setIsHover(false);
-      linkRef.current!.blur();
-      event.target.focus();
-      return
-    }
-    if (isHover === newIsHover) return;
-
-    if (newIsHover) {
-      document.body.style.cursor = 'pointer';
-      linkRef.current!.focus({preventScroll: true});
-    } else {
-      document.body.style.cursor = 'unset';
-      linkRef.current!.blur();
+      return;
     }
 
     setIsHover(newIsHover);
   }
 
   useEffect(() => {
-    if (isHover) {
-      containerRef.current!.classList.add('active')
-    } else {
-      containerRef.current!.classList.remove('active')
-    }
+    containerRef.current?.classList.toggle('active', isHover);
   }, [isHover, containerRef])
 
   return {

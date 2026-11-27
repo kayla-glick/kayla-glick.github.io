@@ -1,45 +1,20 @@
-import { useEffect, useState } from "react";
-import { Button, Container, Nav, Navbar } from "react-bootstrap";
+import { Container, Navbar } from "react-bootstrap";
 
+import NavLinks from "./NavLinks";
 import Logo from "../assets/img/logo.svg?react";
 
 function Header() {
-  const [width, setWidth] = useState(window.innerWidth);
-  const breakpoint = 1024;
-
-  useEffect(() => {
-    window.addEventListener("resize", () => setWidth(window.innerWidth));
-  }, []);
-
-  const nav = (
-    <Nav>
-      <Nav.Link href="#about">About</Nav.Link>
-      <Nav.Link href="#experience">Experience</Nav.Link>
-      <Nav.Link href="#portfolio">Portfolio</Nav.Link>
-      <Nav.Link href="#contact">Contact</Nav.Link>
-      <Nav.Item>
-        <Button
-          href="/Kayla Glick Resume.pdf"
-          target="_blank"
-          variant="outline-primary"
-          id="resume"
-        >
-          Resume
-        </Button>
-      </Nav.Item>
-    </Nav>
-  );
-
   return (
-    <header className="fixed-top" id="site-header">
+    <header className="fixed-top on-cover" id="site-header">
       <Navbar variant="dark" expand="lg">
         <Container fluid className="p-0">
-          <Navbar.Brand href="#greeting">
-            <Logo width="2.5rem" height="2.5rem" />
+          <Navbar.Brand href="#greeting" aria-label="Kayla Glick, back to top">
+            <Logo width="2.5rem" height="2.5rem" className="site-logo" />
           </Navbar.Brand>
-          {width >= breakpoint && nav}
+          <NavLinks className="d-none d-lg-flex" />
         </Container>
       </Navbar>
+      <div className="scroll-progress" aria-hidden="true" />
     </header>
   );
 }

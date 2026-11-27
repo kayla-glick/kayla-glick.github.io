@@ -1,42 +1,87 @@
+@use "sass:color";
+@use "variables" as *;
+
+// Overrides for Bootstrap components. Pulled into Bootstrap's @import chain
+// after its components, so Bootstrap globals like $primary are also in scope.
+
 // Buttons
 
-@each $color, $value in $theme-colors {
-  .btn-outline-#{$color} {
-    @include button-outline-variant(
-      $value,
-      $value,
-      rgba($value, 0.2),
-      $value,
-      $value
-    );
+.btn {
+  letter-spacing: .01em;
+  transition: transform $animation-duration $ease-out-quart,
+              box-shadow $animation-duration $ease-out-quart,
+              background-color $animation-duration ease-in-out,
+              color $animation-duration ease-in-out;
+}
 
-    background: rgba($value, 0.1)
+// Coral pill that lifts gently on a warm glow
+.btn-primary {
+  --bs-btn-color: #{$plum};
+  --bs-btn-bg: #{$primary};
+  --bs-btn-border-color: #{$primary};
+  --bs-btn-hover-color: #{$plum};
+  --bs-btn-hover-bg: #{color.mix($primary, $peach, 70%)};
+  --bs-btn-hover-border-color: #{color.mix($primary, $peach, 70%)};
+  --bs-btn-active-color: #{$plum};
+  --bs-btn-active-bg: #{$primary};
+  --bs-btn-active-border-color: #{$primary};
+  box-shadow: $glow;
+
+  &:hover, &:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: $glow-strong;
+  }
+
+  &:active {
+    transform: translateY(0);
+    box-shadow: $glow;
   }
 }
 
-// Badges
+.btn-outline-primary {
+  --bs-btn-color: #{$primary};
+  --bs-btn-border-color: #{$primary};
+  --bs-btn-hover-color: #{$plum};
+  --bs-btn-hover-bg: #{$primary};
+  --bs-btn-hover-border-color: #{$primary};
+  --bs-btn-active-color: #{$plum};
+  --bs-btn-active-bg: #{$primary};
+  --bs-btn-active-border-color: #{$primary};
+}
+
+// Badges -> soft tinted pills
 
 .badge {
-  background-color: light-dark(mix($primary, $light, 10%), mix($primary, $dark, 20%));
+  color: light-dark($coral-deep, color.mix($primary, $peach, 55%));
+  background: light-dark(rgba($primary, .1), rgba($primary, .14));
 }
 
 // Navbar
 
 .navbar-nav {
   .nav-link {
+    position: relative;
+
+    // Small sun that rises under the active / hovered link
     &::after {
       content: '';
-      width: $spacer * 1.5;
-      height: $border-width;
-      margin: 0 auto;
+      position: absolute;
+      left: 50%;
+      bottom: .1rem;
+      width: 5px;
+      height: 5px;
+      margin-left: -2.5px;
+      border-radius: 50%;
       background: $primary;
-      display: block;
-      transition: all $animation-duration ease-in-out;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity $animation-duration ease-in-out, transform $animation-duration $ease-out-quart;
     }
-    
+
     &:hover, &:active, &.active {
       &::after {
-        width: 100%;
+        opacity: 1;
+        transform: none;
       }
     }
   }
@@ -49,36 +94,36 @@
 
     .navbar-nav {
       flex-direction: column;
+      align-items: flex-start;
 
       .nav-link {
         padding-left: 0;
         padding-right: 0;
 
         &::after {
-          margin: 0;
+          left: auto;
+          right: -1rem;
+          top: 50%;
+          bottom: auto;
+          margin: -2.5px 0 0;
         }
       }
     }
-  }
-  
-  .navbar-toggler {
-    position: absolute;
-    top: $offcanvas-padding-y + $nav-link-padding-y;
-    right: $offcanvas-padding-x;
   }
 }
 
 .navbar-toggler {
   z-index: 100000;
   position: fixed;
-  top: $navbar-padding-y;
-  right: $navbar-padding-x;
+  top: 1.75rem;
+  right: $gutter;
   display: flex;
   flex-flow: column;
   align-items: center;
   justify-content: space-between;
-  width: 2rem;
-  height: 1.5rem;
+  width: 1.75rem;
+  height: 1.25rem;
+  padding: 0;
   border: none;
   box-shadow: none !important;
   outline: 0;
@@ -86,8 +131,7 @@
   &:not(.collapsed) {
     .toggler-bar {
       &:nth-child(1)::before {
-        width: 100%;
-        transform: translateY(.75rem) rotate(225deg);
+        transform: translateY(calc(.625rem - 1px)) rotate(45deg);
       }
 
       &:nth-child(2)::before {
@@ -95,13 +139,11 @@
       }
 
       &:nth-child(3)::before {
-        width: 100%;
-        transform: translateY(-.75rem) rotate(-225deg);
+        transform: translateY(calc(-.625rem + 1px)) rotate(-45deg);
       }
     }
   }
 
-  
   .toggler-bar {
     width: 100%;
 
@@ -109,21 +151,21 @@
       content: "";
       position: absolute;
       right: 0;
-      height: 2px;
-      background: $primary;
-      transition: all 0.3s ease-in-out;
-    }
-
-    &::before {
       width: 100%;
+      height: 2px;
+      border-radius: 2px;
+      background: $primary;
+      transition: all $animation-duration $ease-out-quart;
     }
 
     &:nth-child(2)::before {
+      width: 70%;
       opacity: 1;
     }
   }
 }
 
-.tooltip-inner {
-  color: light-dark($light, $dark);
+.tooltip {
+  --bs-tooltip-bg: #{$plum};
+  --bs-tooltip-color: #{$mist};
 }

@@ -1,19 +1,25 @@
-import { Button } from 'react-bootstrap';
+import FadeInContainer from '../FadeInContainer';
 import Section from '../Section';
 import SocialLinks from '../SocialLinks';
+
+const EMAIL = "kaylaglick12@gmail.com";
 
 function ContactSection() {
   return (
     <Section id="contact" title="Get in Touch">
-      <p className="h3 text-body mb-0">I'm always looking for new opportunities!</p>
-      <p className="h3 text-body mb-4">Send me an email for business inquiries.</p>
-      <div className="d-flex align-items-center">
-        <Button href="mailto:kaylaglick12@gmail.com" variant="outline-primary" size="lg" className="me-4">Say Hello!</Button>
+      <FadeInContainer className="contact-body flex-column">
+        <p className="contact-intro">
+          Whether you have a project in mind or would simply like to connect, I'd love to hear from you.
+        </p>
+        <a href={`mailto:${EMAIL}`} className="contact-email">
+          {EMAIL.split('@')[0]}<wbr />@{EMAIL.split('@')[1]}
+        </a>
         <SocialLinks />
-      </div>
-      <div id="site-footer">
-        <p className="text-light mb-0">Designed & built by Kayla Glick</p>
-      </div>
+      </FadeInContainer>
+      <footer id="site-footer">
+        <span>Designed &amp; built by Kayla Glick</span>
+        <span>&copy; {new Date().getFullYear()}</span>
+      </footer>
     </Section>
   )
 }

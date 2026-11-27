@@ -1,11 +1,17 @@
-@use "sass:map";
+@use "sass:color";
+@use "sass:list";
+@use "variables" as *;
+
+// Bootstrap configuration. This file is pulled into Bootstrap's own @import
+// chain (see _bootstrap.scss), so the plain `$name:` assignments below become
+// the globals Bootstrap reads. Values come from our design tokens.
 
 // Colors
 
-$primary: #fe5f55;
-$primary-hover: darken($primary, 30%);
-$light: #f3f1ea;
-$dark: #08000a;
+$primary: $coral;
+$primary-hover: $peach;
+$light: $cream;
+$dark: $night;
 
 // Spacing
 
@@ -15,68 +21,85 @@ $spacer: 1rem !default;
 //
 // Quickly modify global styling by enabling or disabling optional features.
 
-$enable-rounded: false;
+$enable-rounded: true;
+$border-radius: $radius;
+$border-radius-sm: $radius-sm;
+$border-radius-lg: $radius-lg;
+$border-radius-pill: 50rem;
 $enable-negative-margins: true;
 
 // Body
 //
 // Settings for the `<body>` element.
 
-$body-bg: #08000a;
-$body-color: #000;
+$body-bg: list.nth($dusk-stops-light, 1);
+$body-color: $plum;
+$body-bg-dark: list.nth($dusk-stops-dark, 1);
+$body-color-dark: $mist;
+$body-secondary-color: rgba($plum, .68);
+$body-secondary-color-dark: rgba($mist, .68);
+$border-color: rgba($plum, .14);
+$border-color-dark: rgba($lavender, .16);
 
 // Links
 //
 // Style anchor elements.
 
-$link-color: $primary;
+$link-color: $coral-deep;
 $link-color-dark: $primary;
-$link-hover-color: $primary-hover;
+$link-hover-color: color.adjust($coral-deep, $lightness: -12%);
+$link-hover-color-dark: $peach;
 
 // Grid Breakpoints
 
-// From PureCSS
-$grid-breakpoints: (
-  xs:   0,
-  sm:   35.5em, // ≥568px
-  md:   48em,   // ≥768px
-  lg:   64em,   // ≥1024px
-  xl:   70em,   // ≥1280px
-  xxl:  120em,  // ≥1920px
-  xxxl: 160em,  // ≥2560px
-  x4k:  240em,  // ≥3840px
-);
+$grid-breakpoints: $breakpoints;
 
 // Typography
 
+$font-family-sans-serif: $font-stack-body;
 $font-weight-base: normal;
-$font-size-base: 1rem;
+$font-size-base: 1.125rem;
+$line-height-base: 1.6;
+
+$headings-font-family: $font-stack-display;
+$headings-line-height: 1.1;
 
 $headings-color: $primary;
 $headings-color-dark: $primary;
-$headings-font-weight: normal;
+$headings-font-weight: 400;
 
-$display-font-weight: lighter;
+$display-font-weight: 400;
+$display-line-height: 1;
 
 $hr-color: $body-color;
 $hr-color-dark: #dfc0ff;
+$hr-opacity: 1;
 
 // Buttons
 
-$btn-font-weight: normal;
-$btn-padding-x: $spacer;
-$btn-padding-y: $spacer * .5;
+$btn-font-family: $font-stack-body;
+$btn-font-weight: 500;
+$btn-border-radius: 50rem;
+$btn-border-radius-lg: 50rem;
+$btn-border-radius-sm: 50rem;
+$btn-padding-x: $spacer * 1.25;
+$btn-padding-y: $spacer * .625;
+$btn-font-size: .875rem;
+$btn-font-size-lg: 1rem;
+$btn-padding-x-lg: $spacer * 1.75;
+$btn-padding-y-lg: $spacer * .875;
 
 // Navs
 
 $nav-link-color: $light;
-$nav-link-font-weight: normal;
+$nav-link-font-weight: 500;
+$nav-link-font-size: .9375rem;
 $nav-link-padding-y: $spacer * .5;
 
 // Navbar
 
 $navbar-color: $light;
-$navbar-padding-x: $spacer * 1.5;
+$navbar-padding-x: $gutter;
 $navbar-padding-y: $spacer * 1.5;
 
 $navbar-brand-padding-y: 0;
@@ -91,7 +114,11 @@ $navbar-dark-brand-hover-color: $primary-hover;
 
 // Badges
 
-$badge-font-weight: normal;
+$badge-font-weight: 500;
+$badge-font-size: .8125rem;
+$badge-padding-y: .45em;
+$badge-padding-x: .85em;
+$badge-border-radius: 50rem;
 $badge-color: $primary;
 
 // Offcanvas

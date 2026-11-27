@@ -1,5 +1,4 @@
 import { Badge } from "react-bootstrap";
-import { v4 as uuidv4 } from "uuid";
 
 import LinkIcon from "../assets/img/icons/link.svg?react";
 import { Link } from "../types";
@@ -13,28 +12,24 @@ function PortfolioItemFooter({links, badges}: PortfolioItemFooterProps) {
   return (
     <>
       {links && (
-        <ul className="list-inline mb-1">
-          {links?.map((link) => {
-            return (
-              <li className="list-inline-item me-4 mb-1" key={uuidv4()}>
-                <a href={link.url} target="_blank" rel="noreferrer">
-                  <LinkIcon fill="currentColor" className="me-1" width="16"/>
-                  {link.text}
-                </a>
-              </li>
-            )
-          })}
+        <ul className="item-links list-unstyled">
+          {links.map((link) => (
+            <li key={link.url}>
+              <a href={link.url} target="_blank" rel="noreferrer" className="item-link">
+                <LinkIcon fill="currentColor" width="12" height="12" aria-hidden="true" />
+                {link.text}
+              </a>
+            </li>
+          ))}
         </ul>
       )}
       {badges && (
-        <ul className="list-inline mb-0">
-          {badges.map((badge) => {
-            return (
-              <li className="list-inline-item mb-1" key={uuidv4()}>
-                <Badge pill bg=''>{badge}</Badge>
-              </li>
-            )
-          })}
+        <ul className="item-tags list-unstyled mb-0">
+          {badges.map((badge) => (
+            <li key={badge}>
+              <Badge bg="">{badge}</Badge>
+            </li>
+          ))}
         </ul>
       )}
     </>

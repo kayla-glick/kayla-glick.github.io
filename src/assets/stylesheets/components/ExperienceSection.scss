@@ -1,160 +1,233 @@
-@use "sass:math";
+@use "sass:color";
+@use "sass:list";
+@use "sass:map";
+@use "../variables" as *;
+@use "../mixins" as *;
 
-$timeline-indicator-size: 2rem;
+// Timeline geometry (desktop). Rows bleed $row-pad into the gutter, so
+// row-relative and ledger-relative x positions differ by $row-pad.
+$row-pad: map.get($space, 4);       // 1.5rem
+$meta-width: 12rem;
+$col-gap: map.get($space, 4);       // 1.5rem
+$rail-offset: .75rem;                 // rail centre, from the start of the body column
+$body-inset: 2.5rem;                  // body text, from the start of the body column
+$bullet-size: 1rem;
+$bullet-top: 2.45rem;                 // centres the bullet on the company name
+
+$rail-x: $meta-width + $col-gap + $rail-offset;   // relative to .ledger
+
+// Mobile: one column, rail down the left edge
+$rail-x-sm: .5rem;
+$row-pad-sm: map.get($space, 3);     // 1rem
 
 #experience {
-  .timeline {
-    padding-top: map-get($spacers, 4);
+  .ledger {
+    position: relative;
     display: flex;
     flex-direction: column;
-    gap: map-get($spacers, 4);
+    gap: map.get($space, 2);
 
-    .timeline-row {
-      position: relative;
+    // The timeline: bright coral at the present, fading to lavender as it
+    // runs back in time, and soft at both ends.
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: $rail-x;
+      width: 2px;
+      margin-left: -1px;
+      border-radius: 2px;
+      background: linear-gradient(
+        to bottom,
+        rgba($coral, 0),
+        $coral 3rem,
+        color.mix($coral, $lavender, 50%) 55%,
+        rgba($lavender, .5) 90%,
+        rgba($lavender, 0)
+      );
+      opacity: .7;
+    }
+  }
 
-      &:last-child {
-        .timeline-section {
-          border-left: 0;
-          border-right: 0;
-        }
+  .ledger-row-wrapper {
+    display: block;
+  }
+
+  // Each role is a soft card that warms up on hover
+  .ledger-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: $meta-width minmax(0, 1fr);
+    gap: $col-gap;
+    padding: $row-pad;
+    // Bleed into the gutter so the text lines up with the section title
+    margin: 0 (-$row-pad);
+    border-radius: $radius-lg;
+    cursor: pointer;
+    transition: background-color $animation-duration * 1.5 ease-in-out,
+                box-shadow $animation-duration * 1.5 ease-in-out;
+
+    &.active {
+      background: light-dark(rgba(#fff, .6), rgba($lavender, .055));
+      box-shadow: 0 1.5rem 3rem -1.5rem light-dark(rgba($coral, .3), rgba(#000, .5));
+
+      .ledger-company a {
+        color: var(--bs-link-hover-color);
       }
 
-      .timeline-indicator {
-        position: absolute;
-        top: 0;
-        left: calc(80% - math.div($timeline-indicator-size, 2));
-        z-index: 1;
-        
-        button {
-          display: flex;
-          padding: 0;
-          border: 0;
-          background: none;
-          color: $link-color;
-          transition: color $animation-duration ease-in-out;
-          text-align: start;
-
-          svg {
-            width: $timeline-indicator-size;
-            height: $timeline-indicator-size;
-            margin-right: map-get($spacers, 2);
-            border-radius: 1rem;
-            background: $light;
-          }
-
-          p {
-            flex: 1;
-          }
-        }
+      .ledger-logo {
+        transform: rotate(-6deg) scale(1.05);
       }
 
-      .timeline-section {
-        width: 80%;
-        display: flex;
-        align-items: flex-start;
-
-        &.active {
-          .timeline-section-contents {
-            background: light-dark(rgba(0,0,0,0.05), rgba(255,255,255,0.05));
-          }
-
-          .timeline-indicator {
-            button {
-              color: light-dark($link-hover-color, var(--bs-primary-text-emphasis));
-            }
-          }
-        }
-
-        .timeline-section-details {
-          flex-grow: 1;
-        }
-        
-        .timeline-section-contents {
-          width: 100%;
-          display: flex;
-          padding: map-get($spacers, 4);
-          margin-top: $spacer * -2;
-          border-right: 4px solid $primary;
-          border-radius: 4px 0 0 4px;
-          transition: background-color $animation-duration ease-in-out;
-        }
-
-        .timeline-company {
-          margin-bottom: 0;
-        }
-
-        .timeline-roles {
-          margin-bottom: map-get($spacers, 2);
-
-          .timeline-role {
-            margin-bottom: 0;
-            color: var(--bs-secondary-color);
-          }
-        }
-
-        .timeline-description {
-          margin-bottom: map-get($spacers, 2);
-        }
+      .ledger-bullet {
+        background: $coral;
+        transform: scale(1.15);
       }
     }
+  }
 
-    .timeline-logo {
-      width: 48px;
-      height: 48px;
-      margin-right: map-get($spacers, 2);
-      fill: light-dark(#000, #fff);
-      transition: fill $animation-duration ease-in-out;
+  // Past roles: hollow ring sitting on the line
+  .ledger-bullet {
+    position: absolute;
+    z-index: 1;
+    top: $bullet-top;
+    left: $row-pad + $rail-x - $bullet-size * .5;
+    width: $bullet-size;
+    height: $bullet-size;
+    border-radius: 50%;
+    border: 2px solid $coral;
+    background: light-dark(list.nth($dusk-stops-light, 2), list.nth($dusk-stops-dark, 2));
+    transition: background-color $animation-duration ease-in-out,
+                transform $animation-duration * 1.5 $ease-out-quart;
+  }
+
+  // Current role: a filled little sun with a slow, warm pulse
+  .is-current .ledger-bullet {
+    border-color: transparent;
+    background: linear-gradient($peach, $coral);
+    box-shadow: 0 0 0 .3rem rgba($coral, .18);
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      border-radius: 50%;
+      box-shadow: 0 0 0 0 rgba($coral, .45);
+      animation: sun-pulse 3s ease-out infinite;
     }
+  }
+
+  .ledger-meta-sticky {
+    position: sticky;
+    top: calc($site-header-height + map.get($space, 4));
+    display: flex;
+    flex-direction: column;
+    gap: map.get($space, 3);
+  }
+
+  .ledger-dates {
+    margin: .5rem 0 0;
+    font-size: 1.0625rem;
+    color: var(--bs-secondary-color);
+  }
+
+  .is-current .ledger-dates {
+    color: var(--bs-link-color);
+  }
+
+  .ledger-logo {
+    width: 44px;
+    height: 44px;
+    padding: 6px;
+    object-fit: contain;
+    border-radius: $radius;
+    background: light-dark(#fff, rgba($lavender, .08));
+    fill: light-dark($plum, $mist);
+    transition: transform $animation-duration * 2 $ease-out-quart;
+  }
+
+  .ledger-body {
+    padding-left: $body-inset;
+  }
+
+  .ledger-company {
+    margin-bottom: map.get($space, 1);
+    font-size: clamp(2rem, 3.5vw, 2.75rem);
+  }
+
+  .ledger-roles {
+    margin-bottom: map.get($space, 3);
+  }
+
+  .ledger-role {
+    margin-bottom: 0;
+    font-weight: 600;
+    font-size: 1.0625rem;
+  }
+
+  .ledger-role-previous {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    font-weight: 400;
+    font-size: 1rem;
+    color: var(--bs-secondary-color);
+
+    svg {
+      color: $coral;
+    }
+  }
+
+  .ledger-description {
+    max-width: 42rem;
+    margin-bottom: map.get($space, 3);
   }
 }
 
-@include media-breakpoint-up(md) {
+@keyframes sun-pulse {
+  0% { box-shadow: 0 0 0 0 rgba($coral, .45); }
+  70%, 100% { box-shadow: 0 0 0 .9rem rgba($coral, 0); }
+}
+
+@include down(md) {
   #experience {
-    .timeline {
-      .timeline-row {
-        &:nth-child(2n) {
-          .timeline-indicator {
-            left: unset;
-            right: calc(50% - 1rem);
-  
-            button {
-              flex-direction: row-reverse;
-  
-              svg {
-                margin-left: map-get($spacers, 2);
-                margin-right: unset;
-              }
-            }
-          }
-  
-          .timeline-section {
-            margin-left: auto;
-          }
+    .ledger::before {
+      left: $rail-x-sm;
+    }
 
-          .timeline-section-contents {
-            border-left: 4px solid $primary;
-            border-right: unset;
-            border-radius: 0 4px 4px 0;
-            box-shadow: 0.5rem 0.5rem 1.5rem light-dark(rgba(0, 0, 0, 0.12), rgba(255, 255, 255, 0.12));
-          }
-        }
+    .ledger-row {
+      grid-template-columns: 1fr;
+      gap: map.get($space, 2);
+      padding: $row-pad-sm $row-pad-sm $row-pad-sm ($row-pad-sm + 1.75rem);
+      margin: 0 (-$row-pad-sm);
+    }
 
-        .timeline-indicator {
-          left: calc(50% - math.div($timeline-indicator-size, 2));
+    // Bullet sits on the line beside the dates row
+    .ledger-bullet {
+      top: $row-pad-sm + .55rem;
+      left: $row-pad-sm + $rail-x-sm - $bullet-size * .5;
+    }
 
-          button {
-            align-items: center;
-          }
-        }
+    .ledger-body {
+      padding-left: 0;
+    }
 
-        .timeline-section {
-          width: calc(50% + 1px);
-        }
+    .ledger-meta-sticky {
+      position: static;
+      flex-direction: row-reverse;
+      justify-content: flex-end;
+      align-items: center;
+    }
 
-        .timeline-section-contents {
-          box-shadow: -0.5rem 0.5rem 1.5rem light-dark(rgba(0, 0, 0, 0.12), rgba(255, 255, 255, 0.12));
-        }
-      }
+    .ledger-dates {
+      margin-top: 0;
+    }
+
+    .ledger-logo {
+      width: 34px;
+      height: 34px;
+      padding: 4px;
     }
   }
 }

@@ -1,0 +1,104 @@
+@use "sass:map";
+@use "../variables" as *;
+@use "../mixins" as *;
+
+#about {
+  .about-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    gap: map.get($space, 5) * 1.5;
+    align-items: start;
+  }
+
+  .about-copy {
+    p {
+      max-width: 38rem;
+    }
+  }
+
+  .about-lede {
+    margin-bottom: map.get($space, 4);
+    font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+    line-height: 1.2;
+    color: var(--bs-body-color);
+
+    em {
+      color: var(--bs-heading-color);
+    }
+  }
+
+  .about-offclock {
+    margin-top: map.get($space, 4);
+    padding: map.get($space, 4);
+    border-radius: $radius-lg;
+    background: light-dark(rgba(#fff, .55), rgba($lavender, .05));
+
+    .serif-note {
+      margin-bottom: map.get($space, 2);
+      font-size: 1.25rem;
+      color: var(--bs-body-color);
+    }
+
+    li {
+      position: relative;
+      padding: .3rem 0 .3rem 1.5rem;
+
+      // Tiny setting sun as the marker
+      &::before {
+        content: '';
+        position: absolute;
+        left: .2rem;
+        top: .85rem;
+        width: .5rem;
+        height: .5rem;
+        border-radius: 50%;
+        background: linear-gradient($peach, $coral);
+      }
+    }
+  }
+
+  // Photo as a slightly tilted polaroid
+  .polaroid {
+    margin: map.get($space, 2) map.get($space, 2) 0;
+    padding: .85rem .85rem 0;
+    border-radius: $radius-sm;
+    background: #fffaf4;
+    box-shadow: $glow;
+    transform: rotate(2.5deg);
+    transition: transform $animation-duration * 2 $ease-out-quart, box-shadow $animation-duration * 2 $ease-out-quart;
+
+    &:hover {
+      transform: rotate(0deg) translateY(-4px);
+      box-shadow: $glow-strong;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      border-radius: 2px;
+    }
+
+    figcaption {
+      padding: .7rem 0 .9rem;
+      text-align: center;
+      font-size: 1.125rem;
+      color: $plum;
+    }
+  }
+}
+
+@include down(md) {
+  #about {
+    .about-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .about-photo {
+      order: -1;
+      max-width: 15rem;
+      margin: 0 auto;
+    }
+  }
+}

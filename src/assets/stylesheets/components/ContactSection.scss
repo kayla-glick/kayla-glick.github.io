@@ -1,19 +1,69 @@
-#contact {
-  min-Height: calc(100vh - $site-header-height);
+@use "sass:map";
+@use "../variables" as *;
+@use "../mixins" as *;
 
+#contact {
   .section-container {
-    min-Height: calc(100vh - $site-header-height);
+    padding-bottom: 0;
+  }
+
+  .contact-body {
+    flex: 1;
+    justify-content: center;
+    gap: map.get($space, 4);
+  }
+
+  .contact-intro {
+    max-width: 32rem;
+    margin: 0;
+    font-family: $font-stack-display;
+    font-style: italic;
+    font-size: 1.5rem;
+    line-height: 1.4;
+  }
+
+  // The email address is the headline; a soft wavy underline appears on hover
+  .contact-email {
+    align-self: flex-start;
+    font-family: $font-stack-display;
+    font-size: clamp(2.25rem, 7vw, 5.5rem);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+    color: var(--bs-body-color);
+    text-decoration: underline wavy transparent;
+    text-decoration-thickness: .04em;
+    text-underline-offset: .18em;
+    transition: color $animation-duration ease-in-out, text-decoration-color $animation-duration ease-in-out;
+
+    &:hover, &:focus-visible {
+      color: var(--bs-link-color);
+      text-decoration-color: $coral;
+    }
   }
 
   #site-footer {
-    position: absolute;
-    height: $site-header-height;
-    left: 0;
-    right: 0;
-    bottom: $site-header-height * -1;
     display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba($dark, .5);
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: map.get($space, 2);
+    margin-top: map.get($space, 5);
+    padding: map.get($space, 4) 0;
+    border-top: 1px solid var(--bs-border-color);
+    font-size: .875rem;
+    color: var(--bs-secondary-color);
   }
+}
+
+@include down(md) {
+  // Keep the footer text clear of the fixed theme toggle
+  #contact #site-footer {
+    padding-right: 4.5rem;
+  }
+}
+
+// Line the first icon up with the text above (icons sit in round hit areas)
+#contact .contact-body .social-links {
+  margin-left: -.65rem;
 }

@@ -1,35 +1,35 @@
-// The debounce function receives our function as a parameter
+// Coalesces calls so the wrapped function runs at most once per animation frame
 function debounce(fn: Function) {
-  // This holds the requestAnimationFrame reference, so we can cancel it if we wish
   let frame: number;
 
-  // The debounce function returns a new function that can receive a variable number of arguments
   return (...params: any) => {
-    
-    // If the frame variable has been defined, clear it now, and queue for next frame
-    if (frame) { 
+    if (frame) {
       cancelAnimationFrame(frame);
     }
 
-    // Queue our function call for the next frame
     frame = requestAnimationFrame(() => {
-      // Call our function and pass any params we received
       fn(...params);
     });
-
-  } 
+  }
 };
 
-// Reads out the scroll position and stores it in the data attribute
-// so we can use it in our stylesheets
+// Exposes scroll position to the stylesheets:
+// - data-scroll: raw scrollY (header background toggles on data-scroll='0')
+// - --scroll-progress: 0-1 across the whole page (header progress bar)
+// - --hero-progress: 0-1 across the first viewport (cover zoom/dim)
 function storeScroll() {
-  document.documentElement.dataset.scroll = `${window.scrollY}`;
+  const root = document.documentElement;
+  const { scrollY, innerHeight } = window;
+  const maxScroll = Math.max(root.scrollHeight - innerHeight, 1);
+
+  root.dataset.scroll = `${scrollY}`;
+  root.style.setProperty('--scroll-progress', `${Math.min(scrollY / maxScroll, 1)}`);
+  root.style.setProperty('--hero-progress', `${Math.min(scrollY / innerHeight, 1)}`);
 }
 
-// Listen for new scroll events, here we debounce our `storeScroll` function
 document.addEventListener('scroll', debounce(storeScroll), { passive: true });
+window.addEventListener('resize', debounce(storeScroll), { passive: true });
 
-// Update scroll position for first time
 storeScroll();
 
 export default storeScroll

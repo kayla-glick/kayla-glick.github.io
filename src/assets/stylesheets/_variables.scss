@@ -1,9 +1,55 @@
-$animation-duration: .25s;
-$section-bg-light: white;
-$section-bg-alt-light: #f3f1ea;
-$section-bg-dark: #0b0016;
-$section-bg-alt-dark: #02020c;
-$site-header-height: 6rem;
+$animation-duration: .3s;
+$ease-out-quart: cubic-bezier(.25, 1, .5, 1);
+$site-header-height: 5rem;
+
+// Sunset palette, pulled from the cover photo
+$coral: #fe5f55;
+$coral-deep: #c9463d;   // coral with enough contrast on cream
+$peach: #ffb38a;
+$lavender: #dfc0ff;
+$plum: #2b1d36;         // body text in light mode
+$cream: #f3f1ea;
+$mist: #efe6ef;         // body text in dark mode
+
+$night: #0b0718;        // deepest background; Bootstrap's $dark
+
+// Layout. These mirror the values handed to Bootstrap in _bootstrap-variables.scss
+// so our own modules don't depend on Bootstrap's global variables.
+$gutter: 1.5rem;        // page side padding (Bootstrap's $navbar-padding-x)
+$space: (
+  0: 0,
+  1: .25rem,
+  2: .5rem,
+  3: 1rem,
+  4: 1.5rem,
+  5: 3rem,
+);
+
+// From PureCSS
+$breakpoints: (
+  xs:   0,
+  sm:   35.5em, // ≥568px
+  md:   48em,   // ≥768px
+  lg:   64em,   // ≥1024px
+  xl:   70em,   // ≥1280px
+  xxl:  120em,  // ≥1920px
+  xxxl: 160em,  // ≥2560px
+  x4k:  240em,  // ≥3840px
+);
+
+$radius-sm: .375rem;
+$radius: .75rem;
+$radius-lg: 1.25rem;
+
+// The page gets later in the evening as you scroll: each section blends
+// from one stop to the next so there are no hard bands between them.
+$dusk-stops-dark: (#24143a, #1c1131, #160e29, #110b21, #0b0718);
+$dusk-stops-light: (#fbf5ee, #f9eee8, #f5e9ee, #efe6f2, #e9e2f2);
+
+// Soft glows tinted with the sunset instead of grey drop shadows
+$glow: 0 1.5rem 3rem -1.25rem rgba($coral, .35), 0 .5rem 1rem -.5rem rgba(#2a0f3a, .25);
+$glow-strong: 0 2rem 3.5rem -1.25rem rgba($coral, .5), 0 .75rem 1.5rem -.5rem rgba(#2a0f3a, .3);
+
 $root-font-sizes: (
   xs: 1em,
   sm: 1em,
@@ -14,3 +60,6 @@ $root-font-sizes: (
   xxxl: 1.5em,
   x4k: 2em,
 );
+
+$font-stack-display: 'Newsreader Variable', Georgia, serif;
+$font-stack-body: $font-stack-display;

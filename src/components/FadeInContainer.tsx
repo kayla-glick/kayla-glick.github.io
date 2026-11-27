@@ -1,30 +1,46 @@
-import { HTMLAttributes, useEffect, useRef, useState } from "react";
+import { CSSProperties, HTMLAttributes, useEffect, useRef, useState } from "react";
 
-function FadeInContainer(props: HTMLAttributes<HTMLElement>) {
+// Flips to true the first time the element scrolls into view, then stops observing.
+export function useReveal<T extends Element>() {
+  const ref = useRef<T | null>(null);
   const [isVisible, setVisible] = useState(false);
-  const domRef = useRef<HTMLDivElement | null>(null);
+
   useEffect(() => {
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          setVisible(entry.isIntersecting);
+    const { current } = ref;
+    if (current === null) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setVisible(true);
+          observer.disconnect();
         }
-      })
-    });
+      },
+      { rootMargin: "0px 0px -10% 0px" }
+    );
+    observer.observe(current);
 
-    const { current } = domRef;
-    if (current !== null) {
-      observer.observe(current);
-
-      return () => observer.unobserve(current as HTMLDivElement);
-    }
+    return () => observer.disconnect();
   }, []);
+
+  return { ref, isVisible };
+}
+
+interface FadeInContainerProps extends HTMLAttributes<HTMLDivElement> {
+  delay?: number;
+}
+
+function FadeInContainer({ className, delay, style, children, ...props }: FadeInContainerProps) {
+  const { ref, isVisible } = useReveal<HTMLDivElement>();
+
   return (
     <div
-      className={`fade-in-section ${props.className ? props.className : ''} ${isVisible ? 'is-visible' : ''}`}
-      ref={domRef}
+      {...props}
+      className={`fade-in-section ${className ?? ''} ${isVisible ? 'is-visible' : ''}`}
+      style={delay ? { ...style, '--reveal-delay': `${delay}ms` } as CSSProperties : style}
+      ref={ref}
     >
-      {props.children}
+      {children}
     </div>
   );
 }

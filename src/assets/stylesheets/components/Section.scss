@@ -1,36 +1,75 @@
+@use "sass:list";
 @use "sass:map";
+@use "../variables" as *;
+@use "../mixins" as *;
+
+main {
+  counter-reset: section;
+}
 
 section {
   position: relative;
   min-height: 100vh;
 
-  &:nth-child(n + 2) {
-    background: light-dark($section-bg-light, $section-bg-dark);
-  }
-
-  &:nth-child(2n + 3) {
-    background: light-dark($section-bg-alt-light, $section-bg-alt-dark);
-  }
-
   .section-container {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    padding: calc($site-header-height + map.get($spacers, 4)) $navbar-padding-x;
+    padding: calc($site-header-height + map.get($space, 5)) $gutter map.get($space, 5) * 1.5;
     margin: auto;
   }
 
   .section-title {
-    @extend .display-4;
+    counter-increment: section;
     width: 100%;
-    margin-bottom: $spacer * 1.5;
+    margin-bottom: map.get($space, 5);
     display: flex;
-    align-items: center;
+    align-items: baseline;
+    gap: map.get($space, 3);
+    font-size: clamp(2.5rem, 6vw, 4.25rem);
+    line-height: 1.05;
 
+    // Italic index before each title: 01, 02, ...
+    &::before {
+      content: counter(section, decimal-leading-zero);
+      font-family: $font-stack-display;
+      font-style: italic;
+      font-size: 1.25rem;
+      color: var(--bs-secondary-color);
+    }
+
+    // Rule fades out like light on the horizon
     hr {
       flex: 1 1 auto;
-      margin-left: $spacer * 1.5;
+      align-self: center;
+      min-width: 2rem;
+      height: 1px;
+      margin: 0 0 0 map.get($space, 2);
+      border: 0;
+      opacity: 1;
+      background: linear-gradient(to right, rgba($coral, .7), rgba($coral, 0));
     }
+  }
+}
+
+// Dusk -> night: each section blends from one stop to the next.
+@for $i from 2 through 5 {
+  main > section:nth-child(#{$i}) {
+    $from-dark: list.nth($dusk-stops-dark, $i - 1);
+    $to-dark: list.nth($dusk-stops-dark, $i);
+    $from-light: list.nth($dusk-stops-light, $i - 1);
+    $to-light: list.nth($dusk-stops-light, $i);
+
+    background: linear-gradient(
+      light-dark($from-light, $from-dark),
+      light-dark($to-light, $to-dark)
+    );
+  }
+}
+
+@include down(md) {
+  section .section-title hr {
+    display: none;
   }
 }
 
@@ -46,7 +85,7 @@ $section-widths: (
 );
 
 @each $breakpoint, $value in $section-widths {
-  @include media-breakpoint-up($breakpoint) {
+  @include up($breakpoint) {
     section {
       .section-container {
         width: $value;
