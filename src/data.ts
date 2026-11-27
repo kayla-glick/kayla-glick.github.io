@@ -133,8 +133,7 @@ const PROJECTS: Project[] = [
     link: "https://wowsims.com/",
     name: "WoWSims",
     description: [
-      "WoWSims is a fan-made open-source project to provide simulations for World of Warcraft® Classic™ and World of Warcraft®: Forever. Since 2022 I've made thousands of contributions to the project including a complete UI redesign.",
-      "In 2024 I was made a maintainer of the project and have since managed our GitHub organization, site hosting, and worked with our developers to launch multiple new site versions for new WoW Classic releases.",
+      "WoWSims is a fan-made, open-source simulator for World of Warcraft® Classic™ and World of Warcraft®: Forever. Since 2022 I've made thousands of contributions, including a complete UI redesign. As a maintainer since 2024, I run our GitHub, hosting and site launches, and maintain our relationships with the wider WoW community.",
     ],
     dates: "Oct 2022 - Present",
     images: [
