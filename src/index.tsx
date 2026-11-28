@@ -13,8 +13,13 @@ const root = ReactDOM.createRoot(
 window.addEventListener('load', () => {
   document.documentElement.classList.add('ready')
 
+  // Ignore the strip behind the fixed header: after jumping to a section the
+  // previous one still peeks out under it, and on short viewports that sliver
+  // is enough for ScrollSpy to mark it active (e.g. the hero over "About").
+  const header = document.getElementById('site-header') as HTMLElement;
   new ScrollSpy(document.querySelector('main') as HTMLElement, {
-    target: '#site-header'
+    target: header,
+    rootMargin: `-${header.offsetHeight}px 0px -25%`
   });
 })
 
